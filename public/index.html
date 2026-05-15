@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ashok IT — Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f8fafc;--surface:#ffffff;--surface2:#f1f5f9;--surface3:#e2e8f0;
+  --border:#e2e8f0;--border2:#cbd5e1;
+  --t0:#0f172a;--t1:#334155;--t2:#64748b;--t3:#94a3b8;
+  --accent:#2563eb;--accent-bg:#eff6ff;--accent-border:#bfdbfe;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --red:#ef4444;--red-bg:#fef2f2;--red-border:#fecaca;
+  --amber:#d97706;--amber-bg:#fffbeb;--amber-border:#fde68a;
+  --violet:#7c3aed;--violet-bg:#f5f3ff;--violet-border:#ddd6fe;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.05);
+  --shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06);
+  --shadow-lg:0 10px 15px rgba(0,0,0,.08),0 4px 6px rgba(0,0,0,.05);
+  --sidebar:232px;--topbar:56px;--r:8px;--r2:6px;--r3:12px;
+  --font:'Plus Jakarta Sans',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+[data-theme="dark"]{
+  --bg:#0f172a;--surface:#1e293b;--surface2:#1e293b;--surface3:#334155;
+  --border:#1e293b;--border2:#334155;
+  --t0:#f1f5f9;--t1:#cbd5e1;--t2:#94a3b8;--t3:#475569;
+  --accent:#60a5fa;--accent-bg:rgba(96,165,250,.1);--accent-border:rgba(96,165,250,.3);
+  --green:#4ade80;--green-bg:rgba(74,222,128,.08);--green-border:rgba(74,222,128,.25);
+  --red:#f87171;--red-bg:rgba(248,113,113,.08);--red-border:rgba(248,113,113,.25);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,.08);--amber-border:rgba(251,191,36,.25);
+  --violet:#a78bfa;--violet-bg:rgba(167,139,250,.08);--violet-border:rgba(167,139,250,.25);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow:0 1px 3px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 4px 6px rgba(0,0,0,.4);
+  --shadow-lg:0 10px 15px rgba(0,0,0,.5),0 4px 6px rgba(0,0,0,.4);
+}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--t0);-webkit-font-smoothing:antialiased;transition:background .2s,color .2s}
+.app{display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:var(--sidebar);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;z-index:20}
+.brand{padding:20px 16px 16px;border-bottom:1px solid var(--border)}
+.brand-inner{display:flex;align-items:center;gap:10px}
+.brand-logo{width:34px;height:34px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 3px var(--accent-bg),0 0 0 1px var(--accent-border)}
+.brand-logo svg{width:17px;height:17px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{font-size:15px;font-weight:800;color:var(--t0);letter-spacing:-.4px}
+.brand-tag{font-size:10px;color:var(--t3);font-weight:500;margin-top:1px;letter-spacing:.02em}
+.nav{flex:1;padding:10px 8px;overflow-y:auto}
+.nav::-webkit-scrollbar{width:0}
+.nav-sect{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:14px 10px 6px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--r2);cursor:pointer;font-size:13px;font-weight:500;color:var(--t2);margin-bottom:2px;transition:all .15s var(--ease);border:1px solid transparent;position:relative}
+.nav-item:hover{background:var(--surface2);color:var(--t0)}
+.nav-item.active{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border);font-weight:600}
+.nav-ico{width:16px;height:16px;flex-shrink:0;opacity:.7}
+.nav-item.active .nav-ico,.nav-item:hover .nav-ico{opacity:1}
+.nav-badge{margin-left:auto;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;background:var(--red-bg);color:var(--red);border:1px solid var(--red-border);line-height:1.6}
+.nav-badge.g{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}
+.sidebar-foot{padding:12px 16px;border-top:1px solid var(--border)}
+.status-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--green);background:var(--green-bg);padding:5px 10px;border-radius:20px;border:1px solid var(--green-border)}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── TOPBAR ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:var(--topbar);background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;gap:12px;flex-shrink:0}
+.pg-title{font-size:15px;font-weight:700;color:var(--t0);flex:1;letter-spacing:-.3px}
+.tb-chip{font-size:11px;font-weight:600;padding:4px 11px;border-radius:20px;border:1px solid var(--border2);background:var(--surface2);color:var(--t2)}
+.tb-chip.live{color:var(--green);border-color:var(--green-border);background:var(--green-bg)}
+.tb-chip.time{color:var(--accent);border-color:var(--accent-border);background:var(--accent-bg);font-variant-numeric:tabular-nums}
+.icon-btn{width:32px;height:32px;border-radius:var(--r2);background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;color:var(--t2)}
+.icon-btn:hover{border-color:var(--border2);color:var(--t0);background:var(--surface3)}
+.icon-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── CONTENT ── */
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:24px}
+.content::-webkit-scrollbar{width:4px}
+.content::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── SECTIONS ── */
+.sec{display:none}
+.sec.active{display:block;animation:fadeUp .22s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── STAT CARDS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stats-6{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);padding:20px 22px;box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s var(--spring)}
+.stat:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.stat-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:10px}
+.stat-val{font-size:26px;font-weight:800;letter-spacing:-1.2px;line-height:1}
+.stat-sub{font-size:12px;color:var(--t3);margin-top:6px;font-weight:500}
+.stat-ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.stat-ico svg{width:18px;height:18px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── CARD ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r3);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.card-title{font-size:13px;font-weight:700;color:var(--t0);display:flex;align-items:center;gap:8px}
+.card-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.card-actions{display:flex;align-items:center;gap:8px}
+
+/* ── TABLE ── */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 16px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);background:var(--surface2);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:13px 16px;font-size:13px;color:var(--t1);border-bottom:1px solid var(--border);vertical-align:middle}
+[data-theme="dark"] td{border-bottom-color:var(--border)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr{transition:background .1s}
+tbody tr:hover td{background:var(--surface2)}
+.td-name{font-weight:700;color:var(--t0);font-size:13px}
+.td-mono{font-size:12px;color:var(--t2);font-variant-numeric:tabular-nums}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border:1px solid transparent}
+.badge::before{content:'';width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.b-green{background:var(--green-bg);color:var(--green);border-color:var(--green-border)}.b-green::before{background:var(--green)}
+.b-red{background:var(--red-bg);color:var(--red);border-color:var(--red-border)}.b-red::before{background:var(--red)}
+.b-amber{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-border)}.b-amber::before{background:var(--amber)}
+.b-blue{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-border)}.b-blue::before{background:var(--accent)}
+.b-violet{background:var(--violet-bg);color:var(--violet);border-color:var(--violet-border)}.b-violet::before{background:var(--violet)}
+.b-gray{background:var(--surface2);color:var(--t2);border-color:var(--border2)}.b-gray::before{background:var(--t3)}
+
+/* ── PROGRESS ── */
+.prog-wrap{min-width:110px}
+.prog-top{display:flex;justify-content:space-between;margin-bottom:5px}
+.prog-pct{font-size:11px;font-weight:700;color:var(--t1)}
+.prog-bar{height:5px;background:var(--surface3);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width .5s var(--ease)}
+.pf-blue{background:var(--accent)}
+.pf-green{background:var(--green)}
+.pf-amber{background:var(--amber)}
+.pf-red{background:var(--red)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r2);font-size:12px;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .15s;border:1px solid var(--border2);background:var(--surface);color:var(--t1);white-space:nowrap}
+.btn:hover{background:var(--surface2);color:var(--t0)}
+.btn:active{transform:scale(.97)}
+.btn svg{width:13px;height:13px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke:currentColor}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.btn-green{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.btn-green:hover{background:#dcfce7;color:#15803d}
+.btn-red{background:var(--red-bg);border-color:var(--red-border);color:var(--red)}
+.btn-red:hover{background:#fee2e2;color:#dc2626}
+.btn-sm{padding:5px 10px;font-size:11px}
+.actions{display:flex;align-items:center;gap:5px}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.tb-l,.tb-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.search-box{position:relative;display:flex;align-items:center}
+.search-ico{position:absolute;left:9px;color:var(--t3);pointer-events:none;display:flex}
+.search-ico svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.search-inp{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r2);padding:7px 12px 7px 30px;font-size:13px;font-family:var(--font);color:var(--t0);outline:none;width:210px;transition:all .2s}
+.search-inp::placeholder{color:var(--t3)}
+.search-inp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg);width:240px}
+.chip{padding:5px 13px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid var(--border2);background:var(--surface);color:var(--t2);cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--border2);color:var(--t1)}
+.chip.on{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)}
+
+/* ── MODALS ── */
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px;width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg);animation:modalIn .2s var(--spring) both;position:relative}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.modal-title{font-size:16px;font-weight:800;color:var(--t0);letter-spacing:-.4px}
+.modal-close{width:28px;height:28px;border-radius:6px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--t2);transition:all .15s}
+.modal-close:hover{background:var(--surface3);color:var(--t0)}
+.modal-close svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fg:last-child{margin-bottom:0}
+.fl{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--t2);margin-bottom:6px}
+.fc{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r2);padding:9px 12px;font-size:13px;font-family:var(--font);color:var(--t0);outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+.fc::placeholder{color:var(--t3)}
+.fc:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+
+/* ── CONFIRM ── */
+.confirm-box{background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:28px;width:380px;max-width:95vw;box-shadow:var(--shadow-lg);animation:modalIn .2s var(--spring) both}
+.confirm-ico{width:44px;height:44px;border-radius:12px;background:var(--red-bg);border:1px solid var(--red-border);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.confirm-ico svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round}
+.confirm-title{font-size:16px;font-weight:800;color:var(--t0);margin-bottom:8px}
+.confirm-msg{font-size:13px;color:var(--t2);line-height:1.65;margin-bottom:24px}
+.confirm-foot{display:flex;gap:10px;justify-content:flex-end}
+
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:11px 16px;font-size:13px;font-weight:500;color:var(--t0);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;pointer-events:auto;animation:toastIn .3s var(--spring) both}
+@keyframes toastIn{from{opacity:0;transform:translateX(12px) scale(.94)}to{opacity:1;transform:none}}
+.toast-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.toast-out{animation:toastOut .25s var(--ease) both}
+@keyframes toastOut{from{opacity:1}to{opacity:0;transform:translateX(10px)}}
+
+/* ── WHATSAPP ── */
+.wa-layout{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:start}
+.wa-phone{background:#fff;border:1px solid #d1d5db;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg)}
+[data-theme="dark"] .wa-phone{background:#111827;border-color:#374151}
+.wa-hdr{background:#075e54;padding:13px 15px;display:flex;align-items:center;gap:11px}
+.wa-av{width:36px;height:36px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0}
+.wa-hdr-info{flex:1}
+.wa-hdr-name{font-size:13px;font-weight:700;color:#fff}
+.wa-hdr-status{font-size:10px;color:rgba(255,255,255,.7);margin-top:1px}
+.wa-msgs{background:#e5ddd5;padding:12px;min-height:280px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:7px}
+[data-theme="dark"] .wa-msgs{background:#1a2236}
+.wa-msgs::-webkit-scrollbar{width:2px}
+.msg-in{align-self:flex-start;background:#fff;border-radius:2px 10px 10px 10px;padding:8px 11px;font-size:12.5px;line-height:1.55;max-width:90%;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.msg-out{align-self:flex-end;background:#dcf8c6;border-radius:10px 2px 10px 10px;padding:8px 11px;font-size:12.5px;line-height:1.55;max-width:90%;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+[data-theme="dark"] .msg-in{background:#1e2d3d;color:#e2e8f0}
+[data-theme="dark"] .msg-out{background:#005c4b;color:#e2e8f0}
+.msg-t{font-size:9.5px;color:rgba(0,0,0,.35);text-align:right;margin-top:3px}
+[data-theme="dark"] .msg-t{color:rgba(255,255,255,.3)}
+.wa-inp-row{background:#f0f0f0;padding:9px 12px;display:flex;gap:8px;align-items:center;border-top:1px solid #d1d5db}
+[data-theme="dark"] .wa-inp-row{background:#1f2937;border-color:#374151}
+.wa-inp{flex:1;background:#fff;border:none;border-radius:20px;padding:8px 13px;font-size:13px;font-family:var(--font);color:#111;outline:none}
+[data-theme="dark"] .wa-inp{background:#374151;color:#f1f5f9}
+.wa-send{width:36px;height:36px;border-radius:50%;background:#25d366;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s var(--spring)}
+.wa-send:hover{transform:scale(1.1)}
+.wa-send svg{width:15px;height:15px;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene-list{display:flex;flex-direction:column;gap:7px}
+.scene-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--r2);border:1px solid var(--border2);background:var(--surface);color:var(--t1);font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:all .15s;font-family:var(--font)}
+.scene-btn:hover{border-color:var(--border2);background:var(--surface2);color:var(--t0)}
+.scene-btn.on{border-color:var(--accent-border);background:var(--accent-bg);color:var(--accent)}
+.scene-lbl{width:36px;height:36px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--t2);flex-shrink:0;font-family:monospace}
+.log-list{margin-top:14px;display:flex;flex-direction:column;gap:5px;max-height:180px;overflow-y:auto}
+.log-item{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r2);padding:9px 12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.log-name{font-size:12px;font-weight:700;color:var(--t0)}
+.log-msg{font-size:11px;color:var(--t2);margin-top:2px;line-height:1.4}
+.log-time{font-size:10px;color:var(--t3);white-space:nowrap;flex-shrink:0}
+
+/* ── TWO COL ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* ── BATCH TILES ── */
+.batch-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:18px 20px}
+.bt{background:var(--surface2);border:1px solid var(--border);border-radius:var(--r2);padding:14px;transition:all .2s var(--spring)}
+.bt:hover{border-color:var(--border2);box-shadow:var(--shadow);transform:translateY(-2px)}
+.bt-name{font-size:13px;font-weight:700;color:var(--t0);margin-bottom:2px}
+.bt-meta{font-size:11px;color:var(--t2)}
+
+/* ── FEE TOP ── */
+.fee-top{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+
+/* ── SETTINGS ── */
+.s-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border)}
+.s-row:last-child{border-bottom:none}
+.s-lbl{font-size:13px;font-weight:600;color:var(--t0)}
+.s-desc{font-size:12px;color:var(--t2);margin-top:2px}
+.s-sect{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);padding:16px 0 8px;border-bottom:1px solid var(--border)}
+.s-sect:first-child{padding-top:0}
+.toggle{width:40px;height:22px;border-radius:11px;background:var(--surface3);border:1px solid var(--border2);cursor:pointer;position:relative;transition:all .22s;flex-shrink:0}
+.toggle.on{background:var(--accent);border-color:var(--accent)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .22s var(--spring);box-shadow:var(--shadow-sm)}
+.toggle.on::after{transform:translateX(18px)}
+
+/* ── EMPTY ── */
+.empty{padding:48px 20px;text-align:center}
+.empty-ico{width:48px;height:48px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.empty-ico svg{width:22px;height:22px;stroke:var(--t3);fill:none;stroke-width:2;stroke-linecap:round}
+.empty-title{font-size:14px;font-weight:700;color:var(--t1);margin-bottom:5px}
+.empty-sub{font-size:12px;color:var(--t3)}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:var(--border);margin:4px 0}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-inner">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">Ashok IT</div>
+        <div class="brand-tag">Management System</div>
+      </div>
+    </div>
+  </div>
+  <nav class="nav">
+    <div class="nav-sect">Overview</div>
+    <div class="nav-item active" data-sec="dashboard">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+    <div class="nav-item" data-sec="whatsapp">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      WhatsApp Bot
+      <span class="nav-badge g" id="nb-wa">0</span>
+    </div>
+    <div class="nav-sect">Operations</div>
+    <div class="nav-item" data-sec="fees">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      Fee Management
+      <span class="nav-badge" id="nb-fees">0</span>
+    </div>
+    <div class="nav-item" data-sec="enquiries">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Enquiries
+    </div>
+    <div class="nav-item" data-sec="students">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Students
+    </div>
+    <div class="nav-item" data-sec="batches">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Batches
+    </div>
+    <div class="nav-sect">Team</div>
+    <div class="nav-item" data-sec="staff">
+      <svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Staff
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    <div class="status-pill"><div class="dot-live"></div>Bot Online</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="topbar">
+    <span class="pg-title" id="pg-title">Dashboard</span>
+    <span class="tb-chip">Hyderabad</span>
+    <span class="tb-chip live">Bot Active</span>
+    <span class="tb-chip time" id="tb-clk">--:--:--</span>
+    <div class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">
+      <svg id="theme-ico-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </div>
+    <div class="icon-btn" onclick="openM('m-settings')" title="Settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- DASHBOARD -->
+    <div class="sec active" id="sec-dashboard">
+      <div class="stats" id="dash-stats">
+        <div class="stat"><div class="stat-ico" style="background:#eff6ff;stroke:#2563eb"><svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="stat-lbl">Total Students</div><div class="stat-val" style="color:var(--accent)" id="d-stu">—</div><div class="stat-sub">Enrolled</div></div>
+        <div class="stat"><div class="stat-ico" style="background:#f0fdf4"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="stat-lbl">Fee Collected</div><div class="stat-val" style="color:var(--green)" id="d-col">—</div><div class="stat-sub">Total paid</div></div>
+        <div class="stat"><div class="stat-ico" style="background:#fef2f2"><svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="stat-lbl">Outstanding</div><div class="stat-val" style="color:var(--red)" id="d-due">—</div><div class="stat-sub" id="d-def-sub">defaulters</div></div>
+        <div class="stat"><div class="stat-ico" style="background:#f5f3ff"><svg viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="stat-lbl">Active Batches</div><div class="stat-val" style="color:var(--violet)" id="d-bat">—</div><div class="stat-sub">Running now</div></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--red)"></div>Top Defaulters</div><button class="btn btn-sm" onclick="go('fees')">View All</button></div>
+          <div id="d-def-tbl"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--accent)"></div>Recent Enquiries</div><button class="btn btn-sm" onclick="go('enquiries')">View All</button></div>
+          <div id="d-enq-tbl"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--violet)"></div>Batch Progress Overview</div></div>
+        <div class="batch-tiles" id="d-bat-tiles"></div>
+      </div>
+    </div>
+
+    <!-- WHATSAPP -->
+    <div class="sec" id="sec-whatsapp">
+      <div class="wa-layout">
+        <div>
+          <div class="wa-phone">
+            <div class="wa-hdr">
+              <div class="wa-av">A</div>
+              <div class="wa-hdr-info">
+                <div class="wa-hdr-name">Ashok IT</div>
+                <div class="wa-hdr-status">Online — Automated</div>
+              </div>
+            </div>
+            <div class="wa-msgs" id="wa-body">
+              <div class="msg-in">Hello! Welcome to Ashok IT.<br><br>How can we help you?<br><br>1 — Course Details<br>2 — Fee Enquiry<br>3 — Book Demo Class<br>4 — Batch Timings<br>5 — Placement Info<div class="msg-t">Now</div></div>
+            </div>
+            <div class="wa-inp-row">
+              <input class="wa-inp" id="wa-msg" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendMsg()"/>
+              <button class="wa-send" onclick="sendMsg()"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+            </div>
+          </div>
+          <div style="margin-top:10px;padding:11px 14px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:var(--r2);font-size:12px;color:var(--green);line-height:1.6;font-weight:500">
+            Bot handles fee queries, course info, demo bookings and reminders automatically — 24 hours, 7 days.
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:10px">Live Demo Scenarios</div>
+          <div class="scene-list">
+            <button class="scene-btn" onclick="scene('fee',this)"><div class="scene-lbl">FQ</div><div><div style="font-weight:700">Fee Enquiry</div><div style="font-size:11px;color:var(--t2);margin-top:1px">Student checks pending amount</div></div></button>
+            <button class="scene-btn" onclick="scene('course',this)"><div class="scene-lbl">CD</div><div><div style="font-weight:700">Course Details</div><div style="font-size:11px;color:var(--t2);margin-top:1px">New user asks about courses</div></div></button>
+            <button class="scene-btn" onclick="scene('demo',this)"><div class="scene-lbl">DB</div><div><div style="font-weight:700">Demo Booking</div><div style="font-size:11px;color:var(--t2);margin-top:1px">Enquiry to confirmed booking</div></div></button>
+            <button class="scene-btn" onclick="scene('batch',this)"><div class="scene-lbl">BS</div><div><div style="font-weight:700">Batch Schedule</div><div style="font-size:11px;color:var(--t2);margin-top:1px">Timing and seat availability</div></div></button>
+            <button class="scene-btn" onclick="scene('placement',this)"><div class="scene-lbl">PS</div><div><div style="font-weight:700">Placement Stats</div><div style="font-size:11px;color:var(--t2);margin-top:1px">Package and hiring partners</div></div></button>
+          </div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-top:18px;margin-bottom:6px">Activity Log</div>
+          <div class="log-list" id="wa-logs"><div style="padding:12px;font-size:12px;color:var(--t3)">No activity yet</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEES -->
+    <div class="sec" id="sec-fees">
+      <div class="fee-top">
+        <div class="stat"><div class="stat-lbl">Total Collected</div><div class="stat-val" style="color:var(--green)" id="f-col">—</div><div class="stat-sub">Fee received</div></div>
+        <div class="stat"><div class="stat-lbl">Outstanding</div><div class="stat-val" style="color:var(--amber)" id="f-due">—</div><div class="stat-sub">Pending amount</div></div>
+        <div class="stat"><div class="stat-lbl">Defaulters</div><div class="stat-val" style="color:var(--red)" id="f-cnt">—</div><div class="stat-sub">Need reminder</div></div>
+      </div>
+      <div class="toolbar">
+        <div class="tb-l">
+          <div class="search-box"><div class="search-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input class="search-inp" id="fee-s" placeholder="Search defaulters..." oninput="renderFees()"/></div>
+        </div>
+        <div class="tb-r">
+          <button class="btn btn-green" onclick="remindAll()">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send All Reminders
+          </button>
+        </div>
+      </div>
+      <div class="card"><div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--red)"></div>Defaulter List</div></div><div id="fee-tbl"></div></div>
+    </div>
+
+    <!-- ENQUIRIES -->
+    <div class="sec" id="sec-enquiries">
+      <div class="toolbar">
+        <div class="tb-l">
+          <div class="search-box"><div class="search-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input class="search-inp" id="enq-s" placeholder="Search enquiries..." oninput="renderEnq()"/></div>
+          <span class="chip on" data-ef="all" onclick="setChip('ef',this);renderEnq()">All</span>
+          <span class="chip" data-ef="followup" onclick="setChip('ef',this);renderEnq()">Follow-up</span>
+          <span class="chip" data-ef="demo_booked" onclick="setChip('ef',this);renderEnq()">Demo Booked</span>
+          <span class="chip" data-ef="admitted" onclick="setChip('ef',this);renderEnq()">Admitted</span>
+          <span class="chip" data-ef="not_responding" onclick="setChip('ef',this);renderEnq()">Not Responding</span>
+        </div>
+        <div class="tb-r"><button class="btn btn-primary btn-sm" onclick="openAddModal('enq')">+ Add Enquiry</button></div>
+      </div>
+      <div class="card"><div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--accent)"></div>Enquiry Tracker</div></div><div id="enq-tbl"></div></div>
+    </div>
+
+    <!-- STUDENTS -->
+    <div class="sec" id="sec-students">
+      <div class="toolbar">
+        <div class="tb-l">
+          <div class="search-box"><div class="search-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input class="search-inp" id="stu-s" placeholder="Search students..." oninput="renderStu()"/></div>
+          <span class="chip on" data-sf="all" onclick="setChip('sf',this);renderStu()">All</span>
+          <span class="chip" data-sf="paid" onclick="setChip('sf',this);renderStu()">Paid</span>
+          <span class="chip" data-sf="partial" onclick="setChip('sf',this);renderStu()">Partial</span>
+          <span class="chip" data-sf="overdue" onclick="setChip('sf',this);renderStu()">Overdue</span>
+        </div>
+        <div class="tb-r"><button class="btn btn-primary btn-sm" onclick="openAddModal('stu')">+ Add Student</button></div>
+      </div>
+      <div class="card"><div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--accent)"></div>Student Registry</div><span id="stu-count" style="font-size:12px;color:var(--t3)"></span></div><div id="stu-tbl"></div></div>
+    </div>
+
+    <!-- BATCHES -->
+    <div class="sec" id="sec-batches">
+      <div class="toolbar">
+        <div class="tb-l">
+          <div class="search-box"><div class="search-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input class="search-inp" id="bat-s" placeholder="Search batches..." oninput="renderBat()"/></div>
+        </div>
+        <div class="tb-r"><button class="btn btn-primary btn-sm" onclick="openAddModal('bat')">+ Add Batch</button></div>
+      </div>
+      <div class="card"><div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--violet)"></div>Batch Schedule</div></div><div id="bat-tbl"></div></div>
+    </div>
+
+    <!-- STAFF -->
+    <div class="sec" id="sec-staff">
+      <div class="toolbar">
+        <div class="tb-l">
+          <div class="search-box"><div class="search-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><input class="search-inp" id="stf-s" placeholder="Search staff..." oninput="renderStf()"/></div>
+        </div>
+        <div class="tb-r"><button class="btn btn-primary btn-sm" onclick="openAddModal('stf')">+ Add Staff</button></div>
+      </div>
+      <div class="card"><div class="card-head"><div class="card-title"><div class="card-dot" style="background:var(--green)"></div>Staff Directory</div></div><div id="stf-tbl"></div></div>
+    </div>
+
+  </main>
+</div>
+</div>
+
+<!-- MODALS -->
+
+<!-- Student Modal -->
+<div class="overlay" id="m-stu">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="m-stu-t">Add New Student</div><div class="modal-close" onclick="closeM('m-stu')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <input type="hidden" id="s-id"/>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Full Name</label><input class="fc" id="s-name" placeholder="e.g. Chandu Naidu"/></div>
+      <div class="fg"><label class="fl">Phone Number</label><input class="fc" id="s-phone" placeholder="10-digit number"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Course</label><select class="fc" id="s-course"><option>Java Full Stack</option><option>Python Full Stack</option><option>MERN Stack</option><option>Data Science</option><option>Machine Learning</option><option>AWS DevOps</option><option>SAP FICO</option><option>Power BI</option><option>Manual Testing</option></select></div>
+      <div class="fg"><label class="fl">Batch</label><input class="fc" id="s-batch" placeholder="e.g. Jan Morning"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Total Fee (Rs)</label><input class="fc" id="s-fee" type="number" placeholder="35000"/></div>
+      <div class="fg"><label class="fl">Amount Paid (Rs)</label><input class="fc" id="s-paid" type="number" placeholder="0"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Due Date</label><input class="fc" id="s-due" type="date"/></div>
+      <div class="fg"><label class="fl">Progress (0 - 100)</label><input class="fc" id="s-prog" type="number" min="0" max="100" placeholder="0"/></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeM('m-stu')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStu()">Save Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- Enquiry Modal -->
+<div class="overlay" id="m-enq">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="m-enq-t">New Enquiry</div><div class="modal-close" onclick="closeM('m-enq')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <input type="hidden" id="e-id"/>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Full Name</label><input class="fc" id="e-name" placeholder="Caller name"/></div>
+      <div class="fg"><label class="fl">Phone Number</label><input class="fc" id="e-phone" placeholder="Phone number"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Course Interest</label><select class="fc" id="e-course"><option>Java Full Stack</option><option>Python Full Stack</option><option>MERN Stack</option><option>Data Science</option><option>Machine Learning</option><option>AWS DevOps</option><option>SAP FICO</option><option>Power BI</option></select></div>
+      <div class="fg"><label class="fl">Status</label><select class="fc" id="e-status"><option value="followup">Follow-up</option><option value="demo_booked">Demo Booked</option><option value="admitted">Admitted</option><option value="not_responding">Not Responding</option></select></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Follow-up Date</label><input class="fc" id="e-fup" type="date"/></div>
+      <div class="fg"><label class="fl">Notes</label><input class="fc" id="e-notes" placeholder="Any notes..."/></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeM('m-enq')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEnq()">Save Enquiry</button>
+    </div>
+  </div>
+</div>
+
+<!-- Batch Modal -->
+<div class="overlay" id="m-bat">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="m-bat-t">Add New Batch</div><div class="modal-close" onclick="closeM('m-bat')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <input type="hidden" id="b-id"/>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Course</label><select class="fc" id="b-course"><option>Java Full Stack</option><option>Python Full Stack</option><option>MERN Stack</option><option>Data Science</option><option>Machine Learning</option><option>AWS DevOps</option><option>SAP FICO</option></select></div>
+      <div class="fg"><label class="fl">Timing</label><input class="fc" id="b-timing" placeholder="e.g. Morning 9am - 12pm"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Trainer Name</label><input class="fc" id="b-trainer" placeholder="Trainer name"/></div>
+      <div class="fg"><label class="fl">Start Date</label><input class="fc" id="b-start" type="date"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Students Count</label><input class="fc" id="b-students" type="number" placeholder="0"/></div>
+      <div class="fg"><label class="fl">Progress (0 - 100)</label><input class="fc" id="b-prog" type="number" min="0" max="100" placeholder="0"/></div>
+    </div>
+    <div class="fg"><label class="fl">Status</label><select class="fc" id="b-status"><option value="ongoing">Ongoing</option><option value="upcoming">Upcoming</option><option value="completed">Completed</option></select></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeM('m-bat')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveBat()">Save Batch</button>
+    </div>
+  </div>
+</div>
+
+<!-- Staff Modal -->
+<div class="overlay" id="m-stf">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="m-stf-t">Add Staff Member</div><div class="modal-close" onclick="closeM('m-stf')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <input type="hidden" id="sf-id"/>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Full Name</label><input class="fc" id="sf-name" placeholder="Staff name"/></div>
+      <div class="fg"><label class="fl">Role</label><input class="fc" id="sf-role" placeholder="e.g. Java Trainer"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Phone</label><input class="fc" id="sf-phone" placeholder="Phone number"/></div>
+      <div class="fg"><label class="fl">Email</label><input class="fc" id="sf-email" placeholder="email@ashok-it.in"/></div>
+    </div>
+    <div class="form-row">
+      <div class="fg"><label class="fl">Salary (Rs)</label><input class="fc" id="sf-sal" type="number" placeholder="40000"/></div>
+      <div class="fg"><label class="fl">Batches</label><input class="fc" id="sf-bat" placeholder="e.g. Java Full Stack"/></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeM('m-stf')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveStf()">Save Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings Modal -->
+<div class="overlay" id="m-settings">
+  <div class="modal" style="width:420px">
+    <div class="modal-head"><div class="modal-title">Settings</div><div class="modal-close" onclick="closeM('m-settings')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div></div>
+    <div class="s-sect">Appearance</div>
+    <div class="s-row"><div><div class="s-lbl">Dark Mode</div><div class="s-desc">Switch between light and dark interface</div></div><div class="toggle" id="s-dark" onclick="toggleTheme()"></div></div>
+    <div class="s-sect">Notifications</div>
+    <div class="s-row"><div><div class="s-lbl">Toast Alerts</div><div class="s-desc">Show success and error notifications</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+    <div class="s-row"><div><div class="s-lbl">Auto Refresh Dashboard</div><div class="s-desc">Reload stats every 30 seconds automatically</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+    <div class="s-sect">About</div>
+    <div class="s-row"><div><div class="s-lbl">Ashok IT Management System</div><div class="s-desc">Version 5.0 — Hyderabad, India</div></div></div>
+    <div class="modal-foot"><button class="btn btn-primary" onclick="closeM('m-settings')">Done</button></div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="overlay" id="m-confirm">
+  <div class="confirm-box">
+    <div class="confirm-ico"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg></div>
+    <div class="confirm-title" id="c-title">Are you sure?</div>
+    <div class="confirm-msg" id="c-msg">This action cannot be undone.</div>
+    <div class="confirm-foot">
+      <button class="btn" onclick="closeM('m-confirm')">Cancel</button>
+      <button class="btn btn-red" id="c-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+const API = window.location.origin;
+let stuData=[], enqData=[], batData=[], stfData=[], feeData=[];
+let darkMode = false;
+
+// CLOCK
+setInterval(()=>{
+  const now = new Date();
+  document.getElementById('tb-clk').textContent = now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+},1000);
+
+// NAV
+document.querySelectorAll('.nav-item').forEach(el=>{
+  el.onclick = () => go(el.dataset.sec);
+});
+function go(sec){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  const nav = document.querySelector(`[data-sec="${sec}"]`);
+  if(nav) nav.classList.add('active');
+  document.getElementById('sec-'+sec).classList.add('active');
+  const titles={dashboard:'Dashboard',whatsapp:'WhatsApp Bot',fees:'Fee Management',enquiries:'Enquiries',students:'Students',batches:'Batches',staff:'Staff'};
+  document.getElementById('pg-title').textContent = titles[sec]||sec;
+  ({dashboard:loadDash,fees:loadFees,enquiries:loadEnq,students:loadStu,batches:loadBat,staff:loadStf,whatsapp:loadWaLogs})[sec]?.();
+}
+
+// THEME
+function toggleTheme(){
+  darkMode = !darkMode;
+  document.documentElement.setAttribute('data-theme', darkMode?'dark':'light');
+  document.getElementById('s-dark')?.classList.toggle('on', darkMode);
+  localStorage.setItem('ashok-theme', darkMode?'dark':'light');
+}
+(function(){
+  const t = localStorage.getItem('ashok-theme');
+  if(t==='dark'){ darkMode=true; document.documentElement.setAttribute('data-theme','dark'); document.getElementById('s-dark')?.classList.add('on'); }
+})();
+
+// MODAL
+function openM(id){ document.getElementById(id).classList.add('open'); }
+function closeM(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.overlay').forEach(o=>{ o.onclick = e=>{ if(e.target===o) o.classList.remove('open'); }; });
+
+// CONFIRM
+function confirmDel(title, msg, cb){
+  document.getElementById('c-title').textContent = title;
+  document.getElementById('c-msg').textContent = msg;
+  document.getElementById('c-ok').onclick = ()=>{ closeM('m-confirm'); cb(); };
+  openM('m-confirm');
+}
+
+// TOAST
+function toast(msg, type='success'){
+  const colors = {success:['var(--green)'], error:['var(--red)'], info:['var(--accent)']};
+  const [c] = colors[type]||colors.info;
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.innerHTML = `<div class="toast-dot" style="background:${c}"></div>${msg}`;
+  document.getElementById('toasts').appendChild(d);
+  setTimeout(()=>{ d.classList.add('toast-out'); setTimeout(()=>d.remove(),300); }, 3000);
+}
+
+// CHIPS
+function setChip(key, el){
+  document.querySelectorAll(`[data-${key}]`).forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+}
+function getChip(key){ return document.querySelector(`[data-${key}].on`)?.dataset[key]||'all'; }
+
+// HELPERS
+const fmtRs = n => 'Rs ' + Number(n||0).toLocaleString('en-IN');
+const fmtL  = n => 'Rs ' + (Number(n||0)/100000).toFixed(1) + 'L';
+const nowT  = () => new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+function pBar(pct){
+  pct = Math.min(100,Math.max(0,pct||0));
+  const cls = pct>=80?'pf-green':pct>=50?'pf-blue':'pf-amber';
+  return `<div class="prog-wrap"><div class="prog-top"><span class="prog-pct">${pct}%</span></div><div class="prog-bar"><div class="prog-fill ${cls}" style="width:${pct}%"></div></div></div>`;
+}
+function bdg(s){
+  const m={paid:'b-green Paid',admitted:'b-green Admitted',active:'b-green Active',ongoing:'b-green Ongoing',completed:'b-blue Completed',overdue:'b-red Overdue',not_responding:'b-red No Response',partial:'b-amber Partial',followup:'b-amber Follow-up',upcoming:'b-amber Upcoming',demo_booked:'b-violet Demo Booked'};
+  const v=(m[s]||'b-gray '+s).split(' ');
+  return `<span class="badge ${v[0]}">${v.slice(1).join(' ')}</span>`;
+}
+function emptyState(msg='No records found'){
+  return `<div class="empty"><div class="empty-ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div class="empty-title">${msg}</div><div class="empty-sub">Try adjusting your search or filters</div></div>`;
+}
+async function api(path,opts={}){ const r=await fetch(API+path,{headers:{'Content-Type':'application/json'},...opts}); return r.json(); }
+
+// ── DASHBOARD ──
+async function loadDash(){
+  const [s,d,e,b] = await Promise.all([api('/api/dashboard'),api('/api/fees/defaulters'),api('/api/enquiries'),api('/api/batches')]);
+  document.getElementById('d-stu').textContent = s.totalStudents;
+  document.getElementById('d-col').textContent = fmtL(s.totalCollected);
+  document.getElementById('d-due').textContent = fmtRs(s.totalDue);
+  document.getElementById('d-def-sub').textContent = s.defaultersCount + ' defaulters';
+  document.getElementById('d-bat').textContent = s.activeBatches;
+  document.getElementById('nb-fees').textContent = s.defaultersCount;
+  document.getElementById('nb-wa').textContent = s.waMsgsSent;
+  document.getElementById('d-def-tbl').innerHTML = d.length
+    ? `<table><thead><tr><th>Student</th><th>Course</th><th>Amount Due</th></tr></thead><tbody>${d.slice(0,5).map(x=>`<tr><td class="td-name">${x.name}</td><td>${x.course}</td><td style="color:var(--red);font-weight:700">${fmtRs(x.fee_due)}</td></tr>`).join('')}</tbody></table>`
+    : `<div style="padding:20px;color:var(--t3);font-size:13px;text-align:center">No defaulters — all fees up to date</div>`;
+  document.getElementById('d-enq-tbl').innerHTML = e.length
+    ? `<table><thead><tr><th>Name</th><th>Course</th><th>Status</th></tr></thead><tbody>${e.slice(0,5).map(x=>`<tr><td class="td-name">${x.name}</td><td>${x.course}</td><td>${bdg(x.status)}</td></tr>`).join('')}</tbody></table>`
+    : `<div style="padding:20px;color:var(--t3);font-size:13px;text-align:center">No enquiries yet</div>`;
+  document.getElementById('d-bat-tiles').innerHTML = b.slice(0,6).map(bt=>{
+    const p=bt.progress||0; const cls=p>=80?'pf-green':p>=50?'pf-blue':'pf-amber';
+    return `<div class="bt"><div class="bt-name">${bt.course}</div><div class="bt-meta">${bt.students||0} students · ${bt.timing}</div><div class="prog-bar" style="margin-top:10px"><div class="prog-fill ${cls}" style="width:${p}%"></div></div><div style="font-size:11px;color:var(--t3);margin-top:5px">${p}% complete</div></div>`;
+  }).join('');
+}
+
+// ── FEES ──
+async function loadFees(){
+  feeData = await api('/api/fees/defaulters');
+  const col = stuData.length ? stuData.reduce((a,b)=>a+(b.fee_paid||0),0) : 0;
+  const due = feeData.reduce((a,b)=>a+(b.fee_due||0),0);
+  document.getElementById('f-col').textContent = fmtL(col)||'—';
+  document.getElementById('f-due').textContent = fmtRs(due);
+  document.getElementById('f-cnt').textContent = feeData.length;
+  renderFees();
+}
+function renderFees(){
+  const q=(document.getElementById('fee-s')?.value||'').toLowerCase();
+  const data=feeData.filter(x=>!q||(x.name+x.course+x.phone).toLowerCase().includes(q));
+  document.getElementById('fee-tbl').innerHTML = data.length
+    ? `<table><thead><tr><th>Student</th><th>Phone</th><th>Course</th><th>Due Date</th><th>Amount Due</th><th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>
+        <td class="td-name">${x.name}</td><td class="td-mono">${x.phone}</td><td>${x.course}</td><td class="td-mono">${x.due_date||'—'}</td>
+        <td><span style="color:var(--red);font-weight:700">${fmtRs(x.fee_due)}</span></td>
+        <td><div class="actions">
+          <button class="btn btn-green btn-sm" onclick="remindOne(${x.id})">Remind</button>
+          <button class="btn btn-sm" onclick="openEditStu(${x.id})">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="delStu(${x.id},'${x.name.replace(/'/g,"\\'")}')">Delete</button>
+        </div></td></tr>`).join('')}</tbody></table>`
+    : emptyState('No defaulters found');
+}
+async function remindOne(id){
+  await api(`/api/fees/remind/${id}`,{method:'POST'});
+  toast('WhatsApp reminder sent','success'); loadWaLogs();
+}
+async function remindAll(){
+  const r=await api('/api/fees/remind-all',{method:'POST'});
+  toast(`${r.count} reminders sent via WhatsApp`,'success'); loadWaLogs();
+}
+
+// ── ENQUIRIES ──
+async function loadEnq(){ enqData=await api('/api/enquiries'); renderEnq(); }
+function renderEnq(){
+  const q=(document.getElementById('enq-s')?.value||'').toLowerCase();
+  const f=getChip('ef');
+  let data=enqData;
+  if(f!=='all') data=data.filter(x=>x.status===f);
+  if(q) data=data.filter(x=>(x.name+x.phone+x.course).toLowerCase().includes(q));
+  document.getElementById('enq-tbl').innerHTML = data.length
+    ? `<table><thead><tr><th>Name</th><th>Phone</th><th>Course</th><th>Date</th><th>Status</th><th>Follow-up</th><th>Notes</th><th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>
+        <td class="td-name">${x.name}</td><td class="td-mono">${x.phone}</td><td>${x.course}</td><td class="td-mono">${x.date||'—'}</td>
+        <td>${bdg(x.status)}</td><td class="td-mono">${x.next_followup||'—'}</td><td style="max-width:140px;color:var(--t2);font-size:12px">${x.notes||'—'}</td>
+        <td><div class="actions">
+          <button class="btn btn-sm" onclick="openEditEnq(${x.id})">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="delEnq(${x.id},'${x.name.replace(/'/g,"\\'")}')">Delete</button>
+        </div></td></tr>`).join('')}</tbody></table>`
+    : emptyState('No enquiries found');
+}
+function openAddModal(type){
+  if(type==='enq'){document.getElementById('m-enq-t').textContent='New Enquiry';document.getElementById('e-id').value='';['e-name','e-phone','e-fup','e-notes'].forEach(x=>document.getElementById(x).value='');openM('m-enq');}
+  if(type==='stu'){document.getElementById('m-stu-t').textContent='Add New Student';document.getElementById('s-id').value='';['s-name','s-phone','s-batch','s-fee','s-paid','s-due','s-prog'].forEach(x=>document.getElementById(x).value='');openM('m-stu');}
+  if(type==='bat'){document.getElementById('m-bat-t').textContent='Add New Batch';document.getElementById('b-id').value='';['b-timing','b-trainer','b-start','b-students','b-prog'].forEach(x=>document.getElementById(x).value='');openM('m-bat');}
+  if(type==='stf'){document.getElementById('m-stf-t').textContent='Add Staff Member';document.getElementById('sf-id').value='';['sf-name','sf-role','sf-phone','sf-email','sf-sal','sf-bat'].forEach(x=>document.getElementById(x).value='');openM('m-stf');}
+}
+function openEditEnq(id){
+  const x=enqData.find(e=>e.id==id);if(!x)return;
+  document.getElementById('m-enq-t').textContent='Edit Enquiry';
+  document.getElementById('e-id').value=x.id;
+  document.getElementById('e-name').value=x.name;
+  document.getElementById('e-phone').value=x.phone;
+  document.getElementById('e-course').value=x.course;
+  document.getElementById('e-status').value=x.status;
+  document.getElementById('e-fup').value=x.next_followup||'';
+  document.getElementById('e-notes').value=x.notes||'';
+  openM('m-enq');
+}
+async function saveEnq(){
+  const id=document.getElementById('e-id').value;
+  const d={name:document.getElementById('e-name').value.trim(),phone:document.getElementById('e-phone').value.trim(),course:document.getElementById('e-course').value,status:document.getElementById('e-status').value,next_followup:document.getElementById('e-fup').value,notes:document.getElementById('e-notes').value.trim()};
+  if(!d.name||!d.phone)return toast('Name and phone are required','error');
+  if(id){await api(`/api/enquiries/${id}`,{method:'PUT',body:JSON.stringify(d)});toast('Enquiry updated','info');}
+  else{await api('/api/enquiries',{method:'POST',body:JSON.stringify(d)});toast('Enquiry added — auto-reply sent','success');}
+  closeM('m-enq');loadEnq();
+}
+function delEnq(id,name){confirmDel(`Delete Enquiry?`,`"${name}" will be permanently deleted. This cannot be undone.`,async()=>{await api(`/api/enquiries/${id}`,{method:'DELETE'});toast('Enquiry deleted','info');loadEnq();});}
+
+// ── STUDENTS ──
+async function loadStu(){ stuData=await api('/api/students'); renderStu(); }
+function renderStu(){
+  const q=(document.getElementById('stu-s')?.value||'').toLowerCase();
+  const f=getChip('sf');
+  let data=stuData;
+  if(f!=='all') data=data.filter(x=>x.status===f);
+  if(q) data=data.filter(x=>(x.name+x.phone+x.course+x.batch).toLowerCase().includes(q));
+  document.getElementById('stu-count').textContent = data.length+' student'+(data.length!==1?'s':'');
+  document.getElementById('stu-tbl').innerHTML = data.length
+    ? `<table><thead><tr><th>Student</th><th>Phone</th><th>Course</th><th>Batch</th><th>Fee Status</th><th>Progress</th><th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>
+        <td class="td-name">${x.name}</td><td class="td-mono">${x.phone}</td><td>${x.course}</td><td class="td-mono">${x.batch||'—'}</td>
+        <td>${bdg(x.status)}</td><td>${pBar(x.progress||0)}</td>
+        <td><div class="actions">
+          <button class="btn btn-sm" onclick="openEditStu(${x.id})">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="delStu(${x.id},'${x.name.replace(/'/g,"\\'")}')">Delete</button>
+        </div></td></tr>`).join('')}</tbody></table>`
+    : emptyState('No students found');
+}
+function openEditStu(id){
+  const x=stuData.find(s=>s.id==id)||feeData.find(s=>s.id==id);if(!x)return;
+  document.getElementById('m-stu-t').textContent='Edit Student';
+  document.getElementById('s-id').value=x.id;
+  document.getElementById('s-name').value=x.name;
+  document.getElementById('s-phone').value=x.phone;
+  document.getElementById('s-course').value=x.course;
+  document.getElementById('s-batch').value=x.batch||'';
+  document.getElementById('s-fee').value=x.fee_total||0;
+  document.getElementById('s-paid').value=x.fee_paid||0;
+  document.getElementById('s-due').value=x.due_date||'';
+  document.getElementById('s-prog').value=x.progress||0;
+  openM('m-stu');
+}
+async function saveStu(){
+  const id=document.getElementById('s-id').value;
+  const tot=parseInt(document.getElementById('s-fee').value)||35000;
+  const paid=parseInt(document.getElementById('s-paid').value)||0;
+  const prog=Math.min(100,Math.max(0,parseInt(document.getElementById('s-prog').value)||0));
+  const d={name:document.getElementById('s-name').value.trim(),phone:document.getElementById('s-phone').value.trim(),course:document.getElementById('s-course').value,batch:document.getElementById('s-batch').value.trim(),fee_total:tot,fee_paid:paid,fee_due:Math.max(0,tot-paid),due_date:document.getElementById('s-due').value,progress:prog,status:paid>=tot?'paid':paid>0?'partial':'overdue'};
+  if(!d.name||!d.phone)return toast('Name and phone are required','error');
+  if(id){await api(`/api/students/${id}`,{method:'PUT',body:JSON.stringify(d)});toast('Student updated','info');}
+  else{await api('/api/students',{method:'POST',body:JSON.stringify(d)});toast('Student added','success');}
+  closeM('m-stu');loadStu();loadFees();loadDash();
+}
+function delStu(id,name){confirmDel(`Delete Student?`,`"${name}" will be permanently removed from the system. This cannot be undone.`,async()=>{await api(`/api/students/${id}`,{method:'DELETE'});toast('Student removed','info');loadStu();loadFees();loadDash();});}
+
+// ── BATCHES ──
+async function loadBat(){ batData=await api('/api/batches'); renderBat(); }
+function renderBat(){
+  const q=(document.getElementById('bat-s')?.value||'').toLowerCase();
+  const data=batData.filter(x=>!q||(x.course+x.trainer+x.timing).toLowerCase().includes(q));
+  document.getElementById('bat-tbl').innerHTML = data.length
+    ? `<table><thead><tr><th>Course</th><th>Timing</th><th>Trainer</th><th>Students</th><th>Start Date</th><th>Progress</th><th>Status</th><th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>
+        <td class="td-name">${x.course}</td><td>${x.timing}</td><td>${x.trainer}</td><td class="td-mono">${x.students||0}</td>
+        <td class="td-mono">${x.start_date||'—'}</td><td>${pBar(x.progress||0)}</td><td>${bdg(x.status)}</td>
+        <td><div class="actions">
+          <button class="btn btn-sm" onclick="openEditBat(${x.id})">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="delBat(${x.id},'${x.course.replace(/'/g,"\\'")}')">Delete</button>
+        </div></td></tr>`).join('')}</tbody></table>`
+    : emptyState('No batches found');
+}
+function openEditBat(id){
+  const x=batData.find(b=>b.id==id);if(!x)return;
+  document.getElementById('m-bat-t').textContent='Edit Batch';
+  document.getElementById('b-id').value=x.id;
+  document.getElementById('b-course').value=x.course;
+  document.getElementById('b-timing').value=x.timing||'';
+  document.getElementById('b-trainer').value=x.trainer||'';
+  document.getElementById('b-start').value=x.start_date||'';
+  document.getElementById('b-students').value=x.students||0;
+  document.getElementById('b-prog').value=x.progress||0;
+  document.getElementById('b-status').value=x.status||'ongoing';
+  openM('m-bat');
+}
+async function saveBat(){
+  const id=document.getElementById('b-id').value;
+  const d={course:document.getElementById('b-course').value,timing:document.getElementById('b-timing').value.trim(),trainer:document.getElementById('b-trainer').value.trim(),start_date:document.getElementById('b-start').value,students:parseInt(document.getElementById('b-students').value)||0,progress:Math.min(100,Math.max(0,parseInt(document.getElementById('b-prog').value)||0)),status:document.getElementById('b-status').value};
+  if(id){await api(`/api/batches/${id}`,{method:'PUT',body:JSON.stringify(d)});toast('Batch updated','info');}
+  else{await api('/api/batches',{method:'POST',body:JSON.stringify(d)});toast('Batch added','success');}
+  closeM('m-bat');loadBat();loadDash();
+}
+function delBat(id,name){confirmDel(`Delete Batch?`,`"${name}" batch will be permanently deleted. This cannot be undone.`,async()=>{await api(`/api/batches/${id}`,{method:'DELETE'});toast('Batch deleted','info');loadBat();});}
+
+// ── STAFF ──
+async function loadStf(){ stfData=await api('/api/staff'); renderStf(); }
+function renderStf(){
+  const q=(document.getElementById('stf-s')?.value||'').toLowerCase();
+  const data=stfData.filter(x=>!q||(x.name+x.role+x.email).toLowerCase().includes(q));
+  document.getElementById('stf-tbl').innerHTML = data.length
+    ? `<table><thead><tr><th>Name</th><th>Role</th><th>Phone</th><th>Email</th><th>Batches</th><th>Salary</th><th>Status</th><th>Actions</th></tr></thead><tbody>${data.map(x=>`<tr>
+        <td class="td-name">${x.name}</td><td>${x.role}</td><td class="td-mono">${x.phone||'—'}</td><td class="td-mono" style="font-size:12px">${x.email||'—'}</td>
+        <td style="font-size:12px">${x.batches||'—'}</td><td class="td-mono">${fmtRs(x.salary||0)}</td><td>${bdg(x.status||'active')}</td>
+        <td><div class="actions">
+          <button class="btn btn-sm" onclick="openEditStf(${x.id})">Edit</button>
+          <button class="btn btn-red btn-sm" onclick="delStf(${x.id},'${x.name.replace(/'/g,"\\'")}')">Delete</button>
+        </div></td></tr>`).join('')}</tbody></table>`
+    : emptyState('No staff found');
+}
+function openEditStf(id){
+  const x=stfData.find(s=>s.id==id);if(!x)return;
+  document.getElementById('m-stf-t').textContent='Edit Staff Member';
+  document.getElementById('sf-id').value=x.id;
+  document.getElementById('sf-name').value=x.name;
+  document.getElementById('sf-role').value=x.role||'';
+  document.getElementById('sf-phone').value=x.phone||'';
+  document.getElementById('sf-email').value=x.email||'';
+  document.getElementById('sf-sal').value=x.salary||0;
+  document.getElementById('sf-bat').value=x.batches||'';
+  openM('m-stf');
+}
+async function saveStf(){
+  const id=document.getElementById('sf-id').value;
+  const d={name:document.getElementById('sf-name').value.trim(),role:document.getElementById('sf-role').value.trim(),phone:document.getElementById('sf-phone').value.trim(),email:document.getElementById('sf-email').value.trim(),salary:parseInt(document.getElementById('sf-sal').value)||0,batches:document.getElementById('sf-bat').value.trim(),status:'active'};
+  if(!d.name||!d.role)return toast('Name and role are required','error');
+  if(id){await api(`/api/staff/${id}`,{method:'PUT',body:JSON.stringify(d)});toast('Staff updated','info');}
+  else{await api('/api/staff',{method:'POST',body:JSON.stringify(d)});toast('Staff member added','success');}
+  closeM('m-stf');loadStf();
+}
+function delStf(id,name){confirmDel(`Remove Staff Member?`,`"${name}" will be permanently removed. This cannot be undone.`,async()=>{await api(`/api/staff/${id}`,{method:'DELETE'});toast('Staff member removed','info');loadStf();});}
+
+// ── WHATSAPP ──
+async function loadWaLogs(){
+  const logs=await api('/api/whatsapp/logs');
+  document.getElementById('wa-logs').innerHTML=logs.length
+    ?logs.map(l=>`<div class="log-item"><div><div class="log-name">${l.student}</div><div class="log-msg">${l.message}</div></div><div class="log-time">${l.time}</div></div>`).join('')
+    :`<div style="padding:12px;font-size:12px;color:var(--t3)">No activity yet</div>`;
+}
+const scenes={
+  fee:[{t:'in',m:'What is my fee due?'},{t:'out',m:'Please confirm your registered mobile number.'},{t:'in',m:'9876543201'},{t:'out',m:'Hello Chandu Naidu,\n\nFee Details:\nCourse: Java Full Stack\nTotal: Rs 35,000\nPaid: Rs 35,000\nDue: Rs 0\n\nYour fees are fully cleared. Thank you!'}],
+  course:[{t:'in',m:'Tell me about your courses'},{t:'out',m:'Courses at Ashok IT:\n\nJava Full Stack — Rs 35,000\nPython Full Stack — Rs 35,000\nMERN Stack — Rs 38,000\nData Science — Rs 40,000\nMachine Learning — Rs 42,000\nAWS DevOps — Rs 38,000\n\nReply DEMO to book a free class.'}],
+  demo:[{t:'in',m:'I want to attend a demo class'},{t:'out',m:'Available Demo Slots:\n\nJava Full Stack — Jun 2, 10:00 AM\nPython Full Stack — Jun 3, 11:00 AM\nData Science — Jun 4, 10:00 AM\n\nReply with your preferred slot to confirm.'},{t:'in',m:'Java Full Stack'},{t:'out',m:'Confirmed!\n\nJava Full Stack Demo Class\nDate: June 2\nTime: 10:00 AM\nVenue: Ashok IT, Ameerpet, Hyderabad\n\nWe look forward to seeing you.'}],
+  batch:[{t:'in',m:'What are the batch timings?'},{t:'out',m:'Batch Timings at Ashok IT:\n\nMorning: 9:00 AM to 12:00 PM\nEvening: 6:00 PM to 9:00 PM\nWeekend: 9:00 AM to 1:00 PM (Sat and Sun)\n\nNext batch starts June 2.\nCall 040-XXXXXXX to reserve your seat.'}],
+  placement:[{t:'in',m:'What is your placement record?'},{t:'out',m:'Ashok IT Placement 2025:\n\nPlacement Rate: 89%\nAverage Package: Rs 4.5 LPA\nHighest Package: Rs 8.2 LPA\n\nHiring Partners:\nTCS, Infosys, Wipro, Accenture, HCL, Capgemini\n\nVisit our office for detailed placement reports.'}]
+};
+function scene(key, el){
+  document.querySelectorAll('.scene-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  const body=document.getElementById('wa-body');
+  body.innerHTML='';
+  let delay=0;
+  scenes[key].forEach(m=>{
+    delay+=700;
+    setTimeout(()=>{
+      const d=document.createElement('div');
+      d.className=m.t==='out'?'msg-in':'msg-out';
+      d.innerHTML=m.m.replace(/\n/g,'<br>')+`<div class="msg-t">${nowT()}</div>`;
+      body.appendChild(d);body.scrollTop=body.scrollHeight;
+    },delay);
+  });
+}
+async function sendMsg(){
+  const inp=document.getElementById('wa-msg');
+  const val=inp.value.trim();if(!val)return;
+  const body=document.getElementById('wa-body');
+  const d=document.createElement('div');d.className='msg-out';
+  d.innerHTML=val+`<div class="msg-t">${nowT()}</div>`;
+  body.appendChild(d);inp.value='';body.scrollTop=body.scrollHeight;
+  const r=await api('/api/whatsapp/bot',{method:'POST',body:JSON.stringify({message:val,phone:'9876543201'})});
+  setTimeout(()=>{
+    const d2=document.createElement('div');d2.className='msg-in';
+    d2.innerHTML=r.reply.replace(/\n/g,'<br>')+`<div class="msg-t">${nowT()}</div>`;
+    body.appendChild(d2);body.scrollTop=body.scrollHeight;loadWaLogs();
+  },700);
+}
+
+// INIT
+loadDash();
+setInterval(loadDash,30000);
+</script>
+</body>
+</html>

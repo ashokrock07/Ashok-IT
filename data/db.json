@@ -1,0 +1,48 @@
+{
+  "students": [
+    {"id":1001,"created_at":1700001000,"name":"Chandu Naidu","phone":"9876543201","course":"Java Full Stack","batch":"Jan Morning","status":"paid","fee_total":35000,"fee_paid":35000,"fee_due":0,"due_date":"","progress":72},
+    {"id":1002,"created_at":1700002000,"name":"Rakesh Varma","phone":"9876543202","course":"Python Full Stack","batch":"Jan Evening","status":"overdue","fee_total":35000,"fee_paid":0,"fee_due":35000,"due_date":"2025-01-20","progress":12},
+    {"id":1003,"created_at":1700003000,"name":"Ashok Reddy","phone":"9876543203","course":"MERN Stack","batch":"Feb Morning","status":"partial","fee_total":38000,"fee_paid":20000,"fee_due":18000,"due_date":"2025-02-05","progress":38},
+    {"id":1004,"created_at":1700004000,"name":"Ramesh Babu","phone":"9876543204","course":"Data Science","batch":"Jan Morning","status":"paid","fee_total":40000,"fee_paid":40000,"fee_due":0,"due_date":"","progress":88},
+    {"id":1005,"created_at":1700005000,"name":"Suresh Kumar","phone":"9876543205","course":"AWS DevOps","batch":"Jan Weekend","status":"overdue","fee_total":38000,"fee_paid":0,"fee_due":38000,"due_date":"2025-01-15","progress":22},
+    {"id":1006,"created_at":1700006000,"name":"Karthik Rao","phone":"9876543206","course":"Machine Learning","batch":"Feb Evening","status":"paid","fee_total":42000,"fee_paid":42000,"fee_due":0,"due_date":"","progress":61},
+    {"id":1007,"created_at":1700007000,"name":"Venkatesan M","phone":"9876543207","course":"SAP FICO","batch":"Jan Morning","status":"partial","fee_total":45000,"fee_paid":25000,"fee_due":20000,"due_date":"2025-01-28","progress":50},
+    {"id":1008,"created_at":1700008000,"name":"Praveen Teja","phone":"9876543208","course":"Java Full Stack","batch":"Feb Morning","status":"paid","fee_total":35000,"fee_paid":35000,"fee_due":0,"due_date":"","progress":33},
+    {"id":1009,"created_at":1700009000,"name":"Srinivas Goud","phone":"9876543209","course":"Power BI","batch":"Jan Evening","status":"overdue","fee_total":20000,"fee_paid":0,"fee_due":20000,"due_date":"2025-01-22","progress":15},
+    {"id":1010,"created_at":1700010000,"name":"Naveen Chandra","phone":"9876543210","course":"MERN Stack","batch":"Jan Morning","status":"paid","fee_total":38000,"fee_paid":38000,"fee_due":0,"due_date":"","progress":95},
+    {"id":1011,"created_at":1700011000,"name":"Harish Babu","phone":"9876543211","course":"Python Full Stack","batch":"Feb Morning","status":"partial","fee_total":35000,"fee_paid":17500,"fee_due":17500,"due_date":"2025-02-10","progress":41},
+    {"id":1012,"created_at":1700012000,"name":"Dinesh Kumar","phone":"9876543212","course":"Data Science","batch":"Jan Weekend","status":"paid","fee_total":40000,"fee_paid":40000,"fee_due":0,"due_date":"","progress":78},
+    {"id":1013,"created_at":1700013000,"name":"Mahesh Varma","phone":"9876543213","course":"AWS DevOps","batch":"Feb Evening","status":"partial","fee_total":38000,"fee_paid":19000,"fee_due":19000,"due_date":"2025-02-15","progress":29},
+    {"id":1014,"created_at":1700014000,"name":"Lokesh Naidu","phone":"9876543214","course":"Manual Testing","batch":"Jan Morning","status":"paid","fee_total":25000,"fee_paid":25000,"fee_due":0,"due_date":"","progress":67},
+    {"id":1015,"created_at":1700015000,"name":"Ganesh Reddy","phone":"9876543215","course":"Machine Learning","batch":"Jan Evening","status":"overdue","fee_total":42000,"fee_paid":0,"fee_due":42000,"due_date":"2025-01-18","progress":18},
+    {"id":1016,"created_at":1700016000,"name":"Aravind Swamy","phone":"9876543216","course":"Java Full Stack","batch":"Jan Weekend","status":"paid","fee_total":35000,"fee_paid":35000,"fee_due":0,"due_date":"","progress":84},
+    {"id":1017,"created_at":1700017000,"name":"Bhaskar Rao","phone":"9876543217","course":"SAP FICO","batch":"Feb Morning","status":"partial","fee_total":45000,"fee_paid":30000,"fee_due":15000,"due_date":"2025-02-20","progress":52},
+    {"id":1018,"created_at":1700018000,"name":"Vinod Chary","phone":"9876543218","course":"MERN Stack","batch":"Jan Evening","status":"paid","fee_total":38000,"fee_paid":38000,"fee_due":0,"due_date":"","progress":76},
+    {"id":1019,"created_at":1700019000,"name":"Satish Babu","phone":"9876543219","course":"Power BI","batch":"Feb Morning","status":"overdue","fee_total":20000,"fee_paid":0,"fee_due":20000,"due_date":"2025-02-08","progress":10},
+    {"id":1020,"created_at":1700020000,"name":"Nagarjuna K","phone":"9876543220","course":"Data Science","batch":"Jan Morning","status":"paid","fee_total":40000,"fee_paid":40000,"fee_due":0,"due_date":"","progress":91}
+  ],
+  "enquiries": [
+    {"id":2001,"created_at":1700101000,"name":"Ravi Shankar","phone":"9811100001","course":"Java Full Stack","date":"2025-05-14","status":"followup","next_followup":"2025-05-16","notes":"Very interested, needs EMI option"},
+    {"id":2002,"created_at":1700102000,"name":"Anand Kumar","phone":"9811100002","course":"Data Science","date":"2025-05-13","status":"demo_booked","next_followup":"2025-05-17","notes":"Demo scheduled for Friday"},
+    {"id":2003,"created_at":1700103000,"name":"Vijay Prasad","phone":"9811100003","course":"MERN Stack","date":"2025-05-12","status":"admitted","next_followup":"","notes":"Joined Feb morning batch"},
+    {"id":2004,"created_at":1700104000,"name":"Sriram Naidu","phone":"9811100004","course":"Python Full Stack","date":"2025-05-11","status":"followup","next_followup":"2025-05-18","notes":"Call after 6pm only"},
+    {"id":2005,"created_at":1700105000,"name":"Mohan Babu","phone":"9811100005","course":"Machine Learning","date":"2025-05-10","status":"not_responding","next_followup":"","notes":"Tried 3 times, no answer"}
+  ],
+  "batches": [
+    {"id":3001,"created_at":3000001000,"course":"Java Full Stack","timing":"Morning 9am - 12pm","trainer":"Ramesh Kumar","start_date":"2025-01-06","status":"ongoing","students":22,"progress":55},
+    {"id":3002,"created_at":3000002000,"course":"Data Science","timing":"Evening 6pm - 9pm","trainer":"Sunita Rao","start_date":"2025-01-10","status":"ongoing","students":18,"progress":48},
+    {"id":3003,"created_at":3000003000,"course":"AWS DevOps","timing":"Weekend Sat-Sun 9am-1pm","trainer":"Anil Sharma","start_date":"2025-01-18","status":"ongoing","students":15,"progress":32},
+    {"id":3004,"created_at":3000004000,"course":"SAP FICO","timing":"Morning 9am - 12pm","trainer":"Pradeep M","start_date":"2025-06-02","status":"upcoming","students":10,"progress":0},
+    {"id":3005,"created_at":3000005000,"course":"MERN Stack","timing":"Evening 6pm - 9pm","trainer":"Kavitha B","start_date":"2025-01-13","status":"ongoing","students":20,"progress":41},
+    {"id":3006,"created_at":3000006000,"course":"Machine Learning","timing":"Weekend Sat-Sun 9am-1pm","trainer":"Dr Srinivas","start_date":"2024-10-01","status":"completed","students":25,"progress":100}
+  ],
+  "staff": [
+    {"id":4001,"created_at":4000001000,"name":"Ramesh Kumar","role":"Java Trainer","phone":"9876500001","email":"ramesh@ashok-it.in","batches":"Java Full Stack","salary":55000,"status":"active"},
+    {"id":4002,"created_at":4000002000,"name":"Sunita Rao","role":"Data Science Trainer","phone":"9876500002","email":"sunita@ashok-it.in","batches":"Data Science, ML","salary":60000,"status":"active"},
+    {"id":4003,"created_at":4000003000,"name":"Anil Sharma","role":"Cloud Trainer","phone":"9876500003","email":"anil@ashok-it.in","batches":"AWS DevOps","salary":58000,"status":"active"},
+    {"id":4004,"created_at":4000004000,"name":"Kavitha B","role":"MERN Trainer","phone":"9876500004","email":"kavitha@ashok-it.in","batches":"MERN Stack","salary":52000,"status":"active"},
+    {"id":4005,"created_at":4000005000,"name":"Priya Nair","role":"Counselor","phone":"9876500005","email":"priya@ashok-it.in","batches":"All Batches","salary":32000,"status":"active"},
+    {"id":4006,"created_at":4000006000,"name":"Suresh Babu","role":"Admin","phone":"9876500006","email":"suresh@ashok-it.in","batches":"—","salary":28000,"status":"active"}
+  ],
+  "whatsapp_logs": []
+}
